@@ -1,0 +1,5 @@
+com/bank/ledger/repository/LedgerRepository.class
+com/bank/ledger/controller/LedgerController.class
+com/bank/ledger/LedgerServiceApplication.class
+com/bank/ledger/kafka/TransferCompletedConsumer.class
+com/bank/ledger/domain/LedgerEntry.class

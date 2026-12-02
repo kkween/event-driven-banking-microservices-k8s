@@ -1,0 +1,29 @@
+server:
+  port: 8080
+spring:
+  application:
+    name: api-gateway
+  data:
+    redis:
+      host: ${REDIS_HOST:redis-service}
+      port: 6379
+  cloud:
+    gateway:
+      routes:
+        - id: account-service
+          uri: http://account-service:8080
+          predicates:
+            - Path=/api/v1/accounts/**
+        - id: transfer-service
+          uri: http://transfer-service:8080
+          predicates:
+            - Path=/api/v1/transfers/**
+        - id: ledger-service
+          uri: http://ledger-service:8080
+          predicates:
+            - Path=/api/v1/ledger/**
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus

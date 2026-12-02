@@ -1,0 +1,6 @@
+/Users/kween/Downloads/banking-platform/common-events/src/main/java/com/bank/common/event/AccountCreditedEvent.java
+/Users/kween/Downloads/banking-platform/common-events/src/main/java/com/bank/common/event/AccountDebitedEvent.java
+/Users/kween/Downloads/banking-platform/common-events/src/main/java/com/bank/common/event/CreditAccountCommand.java
+/Users/kween/Downloads/banking-platform/common-events/src/main/java/com/bank/common/event/DebitAccountCommand.java
+/Users/kween/Downloads/banking-platform/common-events/src/main/java/com/bank/common/event/RefundAccountCommand.java
+/Users/kween/Downloads/banking-platform/common-events/src/main/java/com/bank/common/event/TransferCompletedEvent.java

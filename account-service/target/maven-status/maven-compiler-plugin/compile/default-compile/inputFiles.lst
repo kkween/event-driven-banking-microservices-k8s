@@ -1,0 +1,10 @@
+/Users/kween/Downloads/banking-platform/account-service/src/main/java/com/bank/account/AccountServiceApplication.java
+/Users/kween/Downloads/banking-platform/account-service/src/main/java/com/bank/account/controller/AccountController.java
+/Users/kween/Downloads/banking-platform/account-service/src/main/java/com/bank/account/domain/Account.java
+/Users/kween/Downloads/banking-platform/account-service/src/main/java/com/bank/account/domain/OutboxEvent.java
+/Users/kween/Downloads/banking-platform/account-service/src/main/java/com/bank/account/domain/ProcessedTransaction.java
+/Users/kween/Downloads/banking-platform/account-service/src/main/java/com/bank/account/kafka/TransferCommandConsumer.java
+/Users/kween/Downloads/banking-platform/account-service/src/main/java/com/bank/account/repository/AccountRepository.java
+/Users/kween/Downloads/banking-platform/account-service/src/main/java/com/bank/account/repository/OutboxRepository.java
+/Users/kween/Downloads/banking-platform/account-service/src/main/java/com/bank/account/repository/ProcessedTransactionRepository.java
+/Users/kween/Downloads/banking-platform/account-service/src/main/java/com/bank/account/service/AccountTransactionService.java

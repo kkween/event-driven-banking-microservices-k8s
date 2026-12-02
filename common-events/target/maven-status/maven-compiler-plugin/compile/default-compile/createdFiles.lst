@@ -1,0 +1,6 @@
+com/bank/common/event/RefundAccountCommand.class
+com/bank/common/event/AccountDebitedEvent.class
+com/bank/common/event/DebitAccountCommand.class
+com/bank/common/event/AccountCreditedEvent.class
+com/bank/common/event/TransferCompletedEvent.class
+com/bank/common/event/CreditAccountCommand.class
