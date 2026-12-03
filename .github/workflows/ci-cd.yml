@@ -1,9 +1,7 @@
-name: Banking Platform CI/CD (Maven, Docker, AWS ECR)
+name: Banking Platform CI/CD
 
 on:
   push:
-    branches: [ "main" ]
-  pull_request:
     branches: [ "main" ]
 
 env:
@@ -30,7 +28,7 @@ jobs:
 
   build-and-push-ecr:
     needs: test-and-package
-    if: github.ref == 'refs/heads/main' && vars.AWS_ECR_ENABLED == 'true'
+    if: vars.AWS_ECR_ENABLED == 'true'
     runs-on: ubuntu-latest
     strategy:
       matrix:
