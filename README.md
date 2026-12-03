@@ -8,7 +8,8 @@ A distributed core banking microservices system built with **Java 21**, **Spring
 
 ```mermaid
 flowchart LR
-    Client([Client / Postman]) --> GW[API Gateway<br/>Spring Cloud Gateway]
+    Client([Client / Postman]) -->|OAuth2 / JWT Token| KC[Keycloak Identity Provider]
+    Client -->|Bearer JWT| GW[API Gateway<br/>Spring Cloud Gateway]
     GW --> TS[Transfer Service<br/>Saga Orchestrator]
     GW --> AS[Account Service<br/>Optimistic Locking]
     GW --> LS[Ledger Service<br/>Double-Entry Ledger]
@@ -33,6 +34,7 @@ flowchart LR
     style R fill:#DC382D,color:#fff,stroke:#8a1f18
     style ECR fill:#FF9900,color:#000,stroke:#b36b00
     style GHA fill:#2088FF,color:#fff,stroke:#0d4ea6
+    style KC fill:#E11D48,color:#fff,stroke:#9f1239
 ```
 
 ## Microservices & Modules
@@ -47,5 +49,6 @@ flowchart LR
 
 ## Key Engineering & DevOps Highlights
 * **Saga Orchestration & Transactional Outbox:** Coordinates transfers asynchronously (`PENDING` -> `DEBITED` -> `COMPLETED`) while saving domain state and Kafka events in one PostgreSQL ACID transaction.
+* **OAuth2 / JWT Security (Keycloak):** Configured Spring Security OAuth2 Resource Server JWT validation at the API gateway and microservices layer.
 * **Idempotency, Concurrency & Fault Tolerance:** Enforces `Idempotency-Key` headers, JPA `@Version` optimistic locking, unique processed-transaction guards, and Resilience4j circuit breakers.
 * **Automated GitHub Actions + AWS CI/CD:** Runs JUnit 5 & Mockito tests (`mvn clean verify`), builds multi-stage Alpine Docker images, authenticates via least-privilege AWS IAM, and pushes `:latest` images to **Amazon ECR** under lifecycle policies.
