@@ -85,9 +85,15 @@ spec:
           image: grafana/grafana:10.4.2
           env:
             - name: GF_SECURITY_ADMIN_USER
-              value: "[REMOVED]"
+              valueFrom:
+                secretKeyRef:
+                  name: grafana-secrets
+                  key: GF_SECURITY_ADMIN_USER
             - name: GF_SECURITY_ADMIN_PASSWORD
-              value: "[REMOVED]"
+              valueFrom:
+                secretKeyRef:
+                  name: grafana-secrets
+                  key: GF_SECURITY_ADMIN_PASSWORD
           ports:
             - containerPort: 3000
 ---

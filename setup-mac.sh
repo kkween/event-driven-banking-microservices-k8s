@@ -1,5 +1,12 @@
 #!/bin/bash
-set -e
+set -euo pipefail
+
+if [ ! -f k8s/banking.env ] ||
+   ! grep -Eq '^POSTGRES_USER=.+$' k8s/banking.env ||
+   ! grep -Eq '^POSTGRES_PASSWORD=.+$' k8s/banking.env; then
+    echo "Create k8s/banking.env from k8s/banking.env.example and fill in both credentials first."
+    exit 1
+fi
 
 echo "=== 1. Checking Homebrew, Minikube, and kubectl on Mac ==="
 if ! command -v brew &> /dev/null; then
@@ -22,7 +29,8 @@ minikube start --cpus=4 --memory=6144 --driver=docker
 
 echo "=== 3. Applying Kubernetes Base Infrastructure ==="
 kubectl apply -f k8s/base/namespace.yaml
-kubectl apply -f k8s/base/secret.yaml
+kubectl create secret generic banking-secrets -n banking-prod \
+    --from-env-file=k8s/banking.env --dry-run=client -o yaml | kubectl apply -f -
 kubectl apply -f k8s/base/configmap.yaml
 kubectl apply -f k8s/base/infra-postgres-redis-kafka.yaml
 

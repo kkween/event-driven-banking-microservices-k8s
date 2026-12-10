@@ -83,8 +83,11 @@ for svc in api-gateway transfer-service account-service ledger-service; do
   docker build -t "${svc}:latest" "./${svc}"
 done
 
-# 4. Apply Kubernetes manifests
-kubectl apply -f k8s/base/namespace.yaml -f k8s/base/secret.yaml -f k8s/base/configmap.yaml -f k8s/base/infra-postgres-redis-kafka.yaml -f k8s/base/microservices.yaml
+# 4. Copy k8s/banking.env.example to k8s/banking.env and fill in credentials.
+#    See README.md for optional Keycloak and Grafana secrets.
+kubectl apply -f k8s/base/namespace.yaml
+kubectl create secret generic banking-secrets -n banking-prod --from-env-file=k8s/banking.env --dry-run=client -o yaml | kubectl apply -f -
+kubectl apply -f k8s/base/configmap.yaml -f k8s/base/infra-postgres-redis-kafka.yaml -f k8s/base/microservices.yaml
 
 # 5. Open tunnel to API Gateway (KEEP THIS TERMINAL TAB OPEN while using Postman)
 minikube service api-gateway -n banking-prod --url

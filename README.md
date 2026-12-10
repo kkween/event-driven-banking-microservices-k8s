@@ -52,3 +52,49 @@ flowchart LR
 * **OAuth2 / JWT Security (Keycloak):** Configured Spring Security OAuth2 Resource Server JWT validation at the API gateway and microservices layer.
 * **Idempotency, Concurrency & Fault Tolerance:** Enforces `Idempotency-Key` headers, JPA `@Version` optimistic locking, unique processed-transaction guards, and Resilience4j circuit breakers.
 * **Automated GitHub Actions + AWS CI/CD:** Runs JUnit 5 & Mockito tests (`mvn clean verify`), builds multi-stage Alpine Docker images, authenticates via least-privilege AWS IAM, and pushes `:latest` images to **Amazon ECR** under lifecycle policies.
+
+## Local credentials and Kubernetes setup
+
+This is a portfolio demo, not a production-ready banking deployment. No credentials
+are supplied in the repository. Copy the example files and fill in each username
+and a unique, strong password locally:
+
+```bash
+cp k8s/banking.env.example k8s/banking.env
+cp k8s/keycloak.env.example k8s/keycloak.env
+cp k8s/grafana.env.example k8s/grafana.env
+chmod 600 k8s/banking.env k8s/keycloak.env k8s/grafana.env
+```
+
+The `.env` files are ignored by Git. Never commit them or reuse credentials from
+the repository's earlier history. For the database and application services:
+
+```bash
+kubectl apply -f k8s/base/namespace.yaml
+kubectl create secret generic banking-secrets -n banking-prod \
+  --from-env-file=k8s/banking.env --dry-run=client -o yaml | kubectl apply -f -
+kubectl apply -f k8s/base/configmap.yaml -f k8s/base/infra-postgres-redis-kafka.yaml
+kubectl apply -f k8s/base/microservices.yaml
+```
+
+For the optional Keycloak and monitoring deployments:
+
+```bash
+kubectl create secret generic keycloak-secrets -n banking-prod \
+  --from-env-file=k8s/keycloak.env --dry-run=client -o yaml | kubectl apply -f -
+kubectl apply -f k8s/base/keycloak.yaml
+
+kubectl create namespace monitoring --dry-run=client -o yaml | kubectl apply -f -
+kubectl create secret generic grafana-secrets -n monitoring \
+  --from-env-file=k8s/grafana.env --dry-run=client -o yaml | kubectl apply -f -
+kubectl apply -f k8s/base/monitoring.yaml
+```
+
+For local Spring Boot processes outside Kubernetes, provide `POSTGRES_USER` and
+`POSTGRES_PASSWORD` in the environment. See `PROJECT_MASTER_GUIDE.md` for the
+build and Minikube walkthrough.
+
+Updating a Kubernetes Secret does not necessarily change credentials already
+stored by PostgreSQL, Keycloak, or Grafana; rotate those in the running service
+as well. Kubernetes Secrets also require appropriate access controls and
+encryption at rest for real deployments.

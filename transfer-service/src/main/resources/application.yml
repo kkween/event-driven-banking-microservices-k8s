@@ -6,8 +6,8 @@ spring:
     name: transfer-service
   datasource:
     url: jdbc:postgresql://${POSTGRES_HOST:localhost}:${POSTGRES_PORT:5432}/banking
-    username: ${POSTGRES_USER:[REMOVED_USER]}
-    password: ${POSTGRES_PASSWORD:[REMOVED]}
+    username: ${POSTGRES_USER}
+    password: ${POSTGRES_PASSWORD}
   jpa:
     hibernate:
       ddl-auto: update
